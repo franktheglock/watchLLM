@@ -1,0 +1,17 @@
+name: WatchLLM
+options:
+  bundleIdPrefix: com.watchllm
+targets:
+  WatchLLM:
+    type: application
+    platform: watchOS
+    deploymentTarget: "9.0"
+    sources: [Sources]
+    info:
+      path: Sources/Info.plist
+      properties:
+        WKApplication: true
+        WKSupportsRunningWithoutiOSApp: true
+        WKWatchOnly: true
+        NSMicrophoneUsageDescription: "Used for dictation to send messages to the LLM."
+        NSSpeechRecognitionUsageDescription: "Used to convert your speech to text for chatting."
