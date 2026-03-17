@@ -28,7 +28,7 @@ An Apple Watch app for chatting with LLMs directly from your wrist.
    - **API Key** — your provider's API key (not required for local LM Studio)
    - **Model** — the model identifier to use
 
-> **LM Studio users:** set the Base URL to your Mac's local IP address, e.g. `http://192.168.x.x:1234/v1`, and make sure the server is running and reachable from your Watch.
+> **LM Studio users:** set the Base URL to your servers's local IP address, e.g. `http://192.168.x.x:1234/v1`, and make sure the server is running and reachable from your Watch.
 
 ## Project Structure
 
