@@ -8,25 +8,68 @@
 
 /* Begin PBXBuildFile section */
 		03E826C3AFE11EECA108B813 /* SettingsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AD172938C4CE0400DD52693 /* SettingsManager.swift */; };
+		08A6727B29418FD313A1D998 /* WatchLLM.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = DB1B60ED1007F16404517946 /* WatchLLM.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		337BB7A55A4468ED44978A37 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D4ADFA31B2E192CD1D06C89 /* KeychainStore.swift */; };
+		4C7F7DBA0ADB07F9FF0482F9 /* WatchLLMPhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98700AA38CC156057FE5CFD9 /* WatchLLMPhoneApp.swift */; };
 		56618E9B4EB79EAD217D32CB /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C51A0B64744944F706793D2 /* Models.swift */; };
+		7352DFD90DAB5D38FFEA8412 /* ConfigurationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C6944E8D4A44C0E1A74820 /* ConfigurationModels.swift */; };
+		7813302CB3D8AA69CE670290 /* WatchSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4690AD1DB4DD83CC9F3CDE75 /* WatchSyncManager.swift */; };
+		8151164091BA152F80E7FB8D /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D4ADFA31B2E192CD1D06C89 /* KeychainStore.swift */; };
+		9BC1E398009CCEE172E1E095 /* PhoneSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010105D0F6FCE95798806FED /* PhoneSettingsView.swift */; };
 		A0BC19472AF35FB669D4A9C0 /* ToolManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3C83D67709BD87A56747BE2 /* ToolManager.swift */; };
+		A2D4D19523DAC3B55F0481E0 /* PhoneSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AD11FAA4E770EE0AF4BC228 /* PhoneSettingsStore.swift */; };
+		C4E1D1C49B4645A26DF44EBA /* PhoneSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EA1D75818968BE02C85F8B0 /* PhoneSyncManager.swift */; };
 		C66727EB5B2E6EA377DF82E6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF311FB4367A565CAEE26273 /* ContentView.swift */; };
 		CD8862C7593E1D7E7EFA7222 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4478DA8993BA6DA60450252 /* ChatView.swift */; };
 		D6E20E81882E9A03DCB7A2AC /* LLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DEC2E75EF3194713406DD32 /* LLMClient.swift */; };
 		F24C994603833E2729168FAD /* ChatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F841D7FE90BC4D638A60644B /* ChatApp.swift */; };
 		F6DA9884E211BEFF3241CC55 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3131334BA752DE31CB031409 /* SettingsView.swift */; };
+		FE82BCC8D57904E80400901A /* ConfigurationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C6944E8D4A44C0E1A74820 /* ConfigurationModels.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		FC7BA10ED8949B6371A188DB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05A90F338C046D29B2A7D839 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3BA16088A59D454D8C50E320;
+			remoteInfo = WatchLLM;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AD1E7308A71CF99C61B7DBFD /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				08A6727B29418FD313A1D998 /* WatchLLM.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		010105D0F6FCE95798806FED /* PhoneSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSettingsView.swift; sourceTree = "<group>"; };
 		3131334BA752DE31CB031409 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		3DEC2E75EF3194713406DD32 /* LLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMClient.swift; sourceTree = "<group>"; };
+		4690AD1DB4DD83CC9F3CDE75 /* WatchSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncManager.swift; sourceTree = "<group>"; };
+		4EA1D75818968BE02C85F8B0 /* PhoneSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSyncManager.swift; sourceTree = "<group>"; };
 		52FF6240474833B984683CC3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5AD172938C4CE0400DD52693 /* SettingsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsManager.swift; sourceTree = "<group>"; };
+		6AD11FAA4E770EE0AF4BC228 /* PhoneSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSettingsStore.swift; sourceTree = "<group>"; };
+		7B5402B8AE2A2D4A1EEBA65E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8C51A0B64744944F706793D2 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		98700AA38CC156057FE5CFD9 /* WatchLLMPhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLLMPhoneApp.swift; sourceTree = "<group>"; };
+		9D4ADFA31B2E192CD1D06C89 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		A4478DA8993BA6DA60450252 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
 		AF311FB4367A565CAEE26273 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		C3C83D67709BD87A56747BE2 /* ToolManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolManager.swift; sourceTree = "<group>"; };
+		C6C6944E8D4A44C0E1A74820 /* ConfigurationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationModels.swift; sourceTree = "<group>"; };
 		DB1B60ED1007F16404517946 /* WatchLLM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WatchLLM.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DC5A95CBA4B90545D2AC74E7 /* WatchLLMPhone.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WatchLLMPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F841D7FE90BC4D638A60644B /* ChatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -34,6 +77,7 @@
 		308C56E4B78B8CBAE64706FB = {
 			isa = PBXGroup;
 			children = (
+				9199AD04E6EE5B5772BDE4C7 /* PhoneSources */,
 				34561A312308412188CCC00C /* Sources */,
 				5DB96DF1E7845DA0EC3A8651 /* Products */,
 			);
@@ -44,13 +88,16 @@
 			children = (
 				F841D7FE90BC4D638A60644B /* ChatApp.swift */,
 				A4478DA8993BA6DA60450252 /* ChatView.swift */,
+				C6C6944E8D4A44C0E1A74820 /* ConfigurationModels.swift */,
 				AF311FB4367A565CAEE26273 /* ContentView.swift */,
 				52FF6240474833B984683CC3 /* Info.plist */,
+				9D4ADFA31B2E192CD1D06C89 /* KeychainStore.swift */,
 				3DEC2E75EF3194713406DD32 /* LLMClient.swift */,
 				8C51A0B64744944F706793D2 /* Models.swift */,
 				5AD172938C4CE0400DD52693 /* SettingsManager.swift */,
 				3131334BA752DE31CB031409 /* SettingsView.swift */,
 				C3C83D67709BD87A56747BE2 /* ToolManager.swift */,
+				4690AD1DB4DD83CC9F3CDE75 /* WatchSyncManager.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -59,8 +106,21 @@
 			isa = PBXGroup;
 			children = (
 				DB1B60ED1007F16404517946 /* WatchLLM.app */,
+				DC5A95CBA4B90545D2AC74E7 /* WatchLLMPhone.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		9199AD04E6EE5B5772BDE4C7 /* PhoneSources */ = {
+			isa = PBXGroup;
+			children = (
+				7B5402B8AE2A2D4A1EEBA65E /* Info.plist */,
+				6AD11FAA4E770EE0AF4BC228 /* PhoneSettingsStore.swift */,
+				010105D0F6FCE95798806FED /* PhoneSettingsView.swift */,
+				4EA1D75818968BE02C85F8B0 /* PhoneSyncManager.swift */,
+				98700AA38CC156057FE5CFD9 /* WatchLLMPhoneApp.swift */,
+			);
+			path = PhoneSources;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -81,6 +141,25 @@
 			);
 			productName = WatchLLM;
 			productReference = DB1B60ED1007F16404517946 /* WatchLLM.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8BAAE33200B064C757571252 /* WatchLLMPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 732BBFB07635CDB689EC30AE /* Build configuration list for PBXNativeTarget "WatchLLMPhone" */;
+			buildPhases = (
+				58C0FE90BCD5521EA6BF4CB9 /* Sources */,
+				AD1E7308A71CF99C61B7DBFD /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FC7A67299AC62D19A246E39F /* PBXTargetDependency */,
+			);
+			name = WatchLLMPhone;
+			packageProductDependencies = (
+			);
+			productName = WatchLLMPhone;
+			productReference = DC5A95CBA4B90545D2AC74E7 /* WatchLLMPhone.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -107,29 +186,72 @@
 			projectRoot = "";
 			targets = (
 				3BA16088A59D454D8C50E320 /* WatchLLM */,
+				8BAAE33200B064C757571252 /* WatchLLMPhone */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
+		58C0FE90BCD5521EA6BF4CB9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7352DFD90DAB5D38FFEA8412 /* ConfigurationModels.swift in Sources */,
+				8151164091BA152F80E7FB8D /* KeychainStore.swift in Sources */,
+				A2D4D19523DAC3B55F0481E0 /* PhoneSettingsStore.swift in Sources */,
+				9BC1E398009CCEE172E1E095 /* PhoneSettingsView.swift in Sources */,
+				C4E1D1C49B4645A26DF44EBA /* PhoneSyncManager.swift in Sources */,
+				4C7F7DBA0ADB07F9FF0482F9 /* WatchLLMPhoneApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E68619A75060F298937F6A4D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				F24C994603833E2729168FAD /* ChatApp.swift in Sources */,
 				CD8862C7593E1D7E7EFA7222 /* ChatView.swift in Sources */,
+				FE82BCC8D57904E80400901A /* ConfigurationModels.swift in Sources */,
 				C66727EB5B2E6EA377DF82E6 /* ContentView.swift in Sources */,
+				337BB7A55A4468ED44978A37 /* KeychainStore.swift in Sources */,
 				D6E20E81882E9A03DCB7A2AC /* LLMClient.swift in Sources */,
 				56618E9B4EB79EAD217D32CB /* Models.swift in Sources */,
 				03E826C3AFE11EECA108B813 /* SettingsManager.swift in Sources */,
 				F6DA9884E211BEFF3241CC55 /* SettingsView.swift in Sources */,
 				A0BC19472AF35FB669D4A9C0 /* ToolManager.swift in Sources */,
+				7813302CB3D8AA69CE670290 /* WatchSyncManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		FC7A67299AC62D19A246E39F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3BA16088A59D454D8C50E320 /* WatchLLM */;
+			targetProxy = FC7BA10ED8949B6371A188DB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		10CEB0B588B81FA1E8751C00 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = GS367542MP;
+				INFOPLIST_FILE = PhoneSources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.watchllm.WatchLLMPhone;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		76451FD8255BF8416FF108AE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -185,7 +307,6 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -240,7 +361,6 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = watchos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -253,9 +373,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				DEVELOPMENT_TEAM = GS367542MP;
 				INFOPLIST_FILE = Sources/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.watchllm.WatchLLM;
+				PRODUCT_BUNDLE_IDENTIFIER = com.watchllm.WatchLLMPhone.WatchLLM;
 				SDKROOT = watchos;
-				SKIP_INSTALL = NO;
+				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 				WATCHOS_DEPLOYMENT_TARGET = 9.0;
 			};
@@ -267,11 +387,29 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				DEVELOPMENT_TEAM = GS367542MP;
 				INFOPLIST_FILE = Sources/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.watchllm.WatchLLM;
+				PRODUCT_BUNDLE_IDENTIFIER = com.watchllm.WatchLLMPhone.WatchLLM;
 				SDKROOT = watchos;
-				SKIP_INSTALL = NO;
+				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Debug;
+		};
+		E77AF50FE463EED9329DAB3B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = GS367542MP;
+				INFOPLIST_FILE = PhoneSources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.watchllm.WatchLLMPhone;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -292,6 +430,15 @@
 			buildConfigurations = (
 				B9D177587EAFDFE8971AF0E1 /* Debug */,
 				91E1FDBC9806A023453E298E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		732BBFB07635CDB689EC30AE /* Build configuration list for PBXNativeTarget "WatchLLMPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E77AF50FE463EED9329DAB3B /* Debug */,
+				10CEB0B588B81FA1E8751C00 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

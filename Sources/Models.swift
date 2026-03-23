@@ -6,24 +6,107 @@ struct ChatRequest: Codable {
     var tools: [Tool]? = nil
     var toolChoice: String? = nil
     var stream: Bool? = nil
+    var responseFormat: ResponseFormat? = nil
+    var reasoning: ReasoningConfig? = nil
+    var chatTemplateKwargs: ChatTemplateKwargs? = nil
+    var thinking: ThinkingConfig? = nil
     
     enum CodingKeys: String, CodingKey {
-        case model, messages, tools, stream
+        case model, messages, tools, stream, reasoning, thinking
         case toolChoice = "tool_choice"
+        case responseFormat = "response_format"
+        case chatTemplateKwargs = "chat_template_kwargs"
     }
+}
+
+struct ReasoningConfig: Codable {
+    var enabled: Bool? = nil
+    var effort: String? = nil
+    var maxTokens: Int? = nil
+    var exclude: Bool? = nil
+
+    enum CodingKeys: String, CodingKey {
+        case enabled, effort, exclude
+        case maxTokens = "max_tokens"
+    }
+}
+
+struct ChatTemplateKwargs: Codable {
+    var enableThinking: Bool? = nil
+    var lowEffort: Bool? = nil
+    var forceNonemptyContent: Bool? = nil
+
+    enum CodingKeys: String, CodingKey {
+        case enableThinking = "enable_thinking"
+        case lowEffort = "low_effort"
+        case forceNonemptyContent = "force_nonempty_content"
+    }
+}
+
+struct ThinkingConfig: Codable {
+    let type: String
+}
+
+struct ResponseFormat: Codable {
+    let type: String
+    var jsonSchema: JSONSchemaDefinition? = nil
+    
+    enum CodingKeys: String, CodingKey {
+        case type
+        case jsonSchema = "json_schema"
+    }
+}
+
+struct JSONSchemaDefinition: Codable {
+    let name: String
+    let schema: JSONSchema
+    var strict: Bool? = nil
+}
+
+struct JSONSchema: Codable {
+    let type: String
+    var properties: [String: JSONSchemaProperty]? = nil
+    var required: [String]? = nil
+    var additionalProperties: Bool? = nil
+}
+
+struct JSONSchemaProperty: Codable {
+    let type: String
+    var description: String? = nil
+    var items: JSONSchemaItems? = nil
+}
+
+struct JSONSchemaItems: Codable {
+    let type: String
 }
 
 struct ChatMessage: Codable, Equatable {
     let role: String
     var content: String?
+    var reasoning: String?
+    var reasoningContent: String?
+    var reasoningDetails: [ReasoningDetail]?
     var toolCalls: [ToolCall]?
     var toolCallId: String?
     
     enum CodingKeys: String, CodingKey {
-        case role, content
+        case role, content, reasoning
+        case reasoningContent = "reasoning_content"
+        case reasoningDetails = "reasoning_details"
         case toolCalls = "tool_calls"
         case toolCallId = "tool_call_id"
     }
+}
+
+struct ReasoningDetail: Codable, Equatable {
+    let type: String?
+    let text: String?
+    let summary: String?
+    let data: String?
+    let id: String?
+    let format: String?
+    let index: Int?
+    let signature: String?
 }
 
 struct ToolCall: Codable, Equatable {
@@ -90,10 +173,15 @@ struct StreamChoice: Codable {
 struct StreamDelta: Codable {
     let role: String?
     let content: String?
+    let reasoning: String?
+    let reasoningContent: String?
+    let reasoningDetails: [ReasoningDetail]?
     let toolCalls: [StreamToolCall]?
 
     enum CodingKeys: String, CodingKey {
-        case role, content
+        case role, content, reasoning
+        case reasoningContent = "reasoning_content"
+        case reasoningDetails = "reasoning_details"
         case toolCalls = "tool_calls"
     }
 }

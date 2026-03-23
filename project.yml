@@ -7,11 +7,39 @@ targets:
     platform: watchOS
     deploymentTarget: "9.0"
     sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.watchllm.WatchLLMPhone.WatchLLM
     info:
       path: Sources/Info.plist
       properties:
         WKApplication: true
+        WKCompanionAppBundleIdentifier: com.watchllm.WatchLLMPhone
         WKSupportsRunningWithoutiOSApp: true
-        WKWatchOnly: true
         NSMicrophoneUsageDescription: "Used for dictation to send messages to the LLM."
         NSSpeechRecognitionUsageDescription: "Used to convert your speech to text for chatting."
+  WatchLLMPhone:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.watchllm.WatchLLMPhone
+    sources:
+      - path: PhoneSources
+      - path: Sources/ConfigurationModels.swift
+      - path: Sources/KeychainStore.swift
+    dependencies:
+      - target: WatchLLM
+    info:
+      path: PhoneSources/Info.plist
+      properties:
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight

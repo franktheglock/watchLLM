@@ -22,6 +22,7 @@ struct ChatView: View {
     @State private var appState: AppState = .idle
     @State private var lastPrompt = ""
     @State private var responseText = ""
+    @State private var suggestedQuestions: [String] = []
     @State private var showingSettings = false
     @State private var toolStatus: String? = nil
     @State private var streamTask: Task<Void, Never>? = nil
@@ -41,6 +42,7 @@ struct ChatView: View {
                     status: toolStatus,
                     history: interactionHistory,
                     isStreaming: streamTask != nil,
+                    suggestedQuestions: suggestedQuestions,
                     onMic: { 
                         streamTask?.cancel()
                         streamTask = nil
@@ -49,7 +51,14 @@ struct ChatView: View {
                     onNewChat: {
                         streamTask?.cancel()
                         streamTask = nil
+                        interactionHistory = []
+                        lastPrompt = ""
+                        responseText = ""
+                        suggestedQuestions = []
                         appState = .idle
+                    },
+                    onSuggestedQuestion: { q in
+                        sendPrompt(q)
                     }
                 )
             }
@@ -94,6 +103,7 @@ struct ChatView: View {
         guard !prompt.isEmpty else { appState = .idle; return }
         lastPrompt = prompt
         responseText = ""
+        suggestedQuestions = []
         appState = .responding
         streamTask?.cancel()
         let newTask = Task { await streamResponse(for: prompt) }
@@ -102,7 +112,8 @@ struct ChatView: View {
 
     private func streamResponse(for prompt: String) async {
         let client = LLMClient(settings: settings)
-        var history: [ChatMessage] = [ChatMessage(role: "user", content: prompt)]
+        var history = interactionHistory
+        history.append(ChatMessage(role: "user", content: prompt))
         
         Task { @MainActor in self.interactionHistory = history }
 
@@ -141,10 +152,17 @@ struct ChatView: View {
 
                 let followUp = try await streamAssistantTurn(with: client, messages: history)
                 history.append(followUp)
-                Task { @MainActor in self.interactionHistory = history }
+                Task { @MainActor in 
+                    self.interactionHistory = history
+                    self.responseText = ""
+                }
 
                 pendingToolCalls = followUp.toolCalls ?? []
             }
+            
+            Task { @MainActor in self.toolStatus = "Thinking of follow-ups..." }
+            let questions = await client.fetchSuggestedQuestions(history: history)
+            Task { @MainActor in self.suggestedQuestions = questions }
         } catch {
             responseText = friendlyError(error)
         }
@@ -202,7 +220,7 @@ struct ChatView: View {
     private func runToolCall(_ toolCall: ToolCall, timeoutNanoseconds: UInt64) async -> String {
         await withTaskGroup(of: String.self) { group in
             group.addTask {
-                await ToolManager.shared.executeToolCall(toolCall)
+                await ToolManager.shared.executeToolCall(toolCall, settings: self.settings)
             }
 
             group.addTask {
@@ -333,8 +351,10 @@ private struct RespondingView: View {
     let status: String?
     let history: [ChatMessage]
     let isStreaming: Bool
+    let suggestedQuestions: [String]
     let onMic: () -> Void
     let onNewChat: () -> Void
+    let onSuggestedQuestion: (String) -> Void
 
     var body: some View {
         let parsed = ParsedContent(text)
@@ -349,68 +369,103 @@ private struct RespondingView: View {
                 // SCROLLABLE RESPONSE
                 ScrollView(.vertical) {
                     VStack(alignment: .leading, spacing: 8) {
-                        // HEADER CONTENT (Now Scrollable)
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(prompt)
-                                .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(.blue.opacity(0.8))
-                                .lineLimit(2)
-                                .padding(.top, 4)
-
-                            if let status = status {
-                                HStack(spacing: 6) {
-                                    Image(systemName: status.contains("Searching") ? "globe" : "magnifyingglass")
-                                        .font(.system(size: 11))
-                                    Text(status)
-                                        .font(.system(size: 12, weight: .medium))
-                                        .lineLimit(1)
+                        ForEach(history.indices, id: \.self) { i in
+                            let msg = history[i]
+                            if msg.role == "user" {
+                                Text(msg.content ?? "")
+                                    .font(.system(size: 14, weight: .medium))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 8)
+                                    .background(Color.blue.opacity(0.8))
+                                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                    .frame(maxWidth: .infinity, alignment: .trailing)
+                                    .padding(.top, i == 0 ? 8 : 4)
+                            } else if msg.role == "assistant", let content = msg.content {
+                                let msgParsed = ParsedContent(content)
+                                if !msgParsed.visible.isEmpty {
+                                    MarkdownText(msgParsed.visible)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
                                 }
-                                .foregroundStyle(.blue)
-                                .frame(height: 20)
-                            }
-
-                            if showReasoning {
-                                HStack(alignment: .top, spacing: 8) {
-                                    Image(systemName: "brain.head.profile")
-                                        .font(.system(size: 11, weight: .medium))
-                                        .foregroundStyle(.yellow.opacity(0.9))
-                                        .padding(.top, 2)
-
-                                    Text(reasoningPreview)
-                                        .font(.system(size: 12, weight: .medium))
-                                        .foregroundStyle(.white.opacity(0.8))
-                                        .lineLimit(3)
-                                }
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 6)
-                                .background(Color.yellow.opacity(0.15))
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                        .stroke(Color.yellow.opacity(0.2), lineWidth: 1)
-                                )
-                                .frame(minHeight: 50)
                             }
                         }
-                        .padding(.bottom, 6)
-                        
-                        // RESPONSE CONTENT
-                        if !parsed.visible.isEmpty {
-                            Text(LocalizedStringKey(parsed.visible))
-                                .font(.system(size: 16))
-                                .foregroundStyle(.white)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        } else if !isActuallyStreaming && status == nil && isStreaming {
-                            // Initial loading state
-                            ProgressView()
-                                .frame(maxWidth: .infinity, alignment: .center)
-                                .padding(.top, 20)
+
+                        if isStreaming || !text.isEmpty || status != nil {
+                            // HEADER CONTENT (Now Scrollable)
+                            VStack(alignment: .leading, spacing: 4) {
+                                if let status = status {
+                                    HStack(spacing: 6) {
+                                        Image(systemName: status.contains("Searching") ? "globe" : "magnifyingglass")
+                                            .font(.system(size: 11))
+                                        Text(status)
+                                            .font(.system(size: 12, weight: .medium))
+                                            .lineLimit(1)
+                                    }
+                                    .foregroundStyle(.blue)
+                                    .frame(height: 20)
+                                }
+
+                                if showReasoning {
+                                    HStack(alignment: .top, spacing: 8) {
+                                        Image(systemName: "brain.head.profile")
+                                            .font(.system(size: 11, weight: .medium))
+                                            .foregroundStyle(.yellow.opacity(0.9))
+                                            .padding(.top, 2)
+
+                                        Text(reasoningPreview)
+                                            .font(.system(size: 12, weight: .medium))
+                                            .foregroundStyle(.white.opacity(0.8))
+                                            .lineLimit(3)
+                                    }
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 6)
+                                    .background(Color.yellow.opacity(0.15))
+                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                            .stroke(Color.yellow.opacity(0.2), lineWidth: 1)
+                                    )
+                                    .frame(minHeight: 50)
+                                }
+                            }
+                            .padding(.bottom, 6)
+                        }
+                        if isStreaming || !text.isEmpty || status != nil {
+                            // RESPONSE CONTENT
+                            if !parsed.visible.isEmpty {
+                                MarkdownText(parsed.visible)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            } else if !isActuallyStreaming && status == nil && isStreaming {
+                                // Initial loading state
+                                ProgressView()
+                                    .frame(maxWidth: .infinity, alignment: .center)
+                                    .padding(.top, 20)
+                            }
                         }
 
                         if !isStreaming {
                             let events = extractHistoryEvents(from: history)
                             if !events.isEmpty {
                                 HistoryAccordion(events: events)
+                            }
+                            
+                            if !suggestedQuestions.isEmpty {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    ForEach(suggestedQuestions, id: \.self) { q in
+                                        Button(action: { onSuggestedQuestion(q) }) {
+                                            Text(q)
+                                                .font(.system(size: 14, weight: .medium))
+                                                .foregroundStyle(.white.opacity(0.9))
+                                                .padding(.horizontal, 12)
+                                                .padding(.vertical, 10)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                .background(Color.white.opacity(0.12))
+                                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                }
+                                .padding(.top, 6)
                             }
                         }
                     }
@@ -466,6 +521,84 @@ private struct RespondingView: View {
     }
 }
 
+private struct MarkdownText: View {
+    private let blocks: [MarkdownBlock]
+
+    init(_ raw: String) {
+        self.blocks = MarkdownBlock.parse(raw)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
+                switch block {
+                case .heading(level: let level, text: let text):
+                    styledText(text)
+                        .font(headingFont(for: level))
+                        .fontWeight(.bold)
+                        .foregroundStyle(.white)
+                case .paragraph(let text):
+                    styledText(text)
+                        .font(.system(size: 16))
+                        .foregroundStyle(.white)
+                case .blank:
+                    Color.clear
+                        .frame(height: 6)
+                }
+            }
+        }
+    }
+
+    private func styledText(_ text: String) -> Text {
+        if let attributed = try? AttributedString(
+            markdown: text,
+            options: AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        ) {
+            return Text(attributed)
+        }
+
+        return Text(text)
+    }
+
+    private func headingFont(for level: Int) -> Font {
+        switch level {
+        case 1:
+            return .system(size: 20)
+        case 2:
+            return .system(size: 18)
+        case 3:
+            return .system(size: 17)
+        default:
+            return .system(size: 16)
+        }
+    }
+}
+
+private enum MarkdownBlock: Equatable {
+    case heading(level: Int, text: String)
+    case paragraph(String)
+    case blank
+
+    static func parse(_ raw: String) -> [MarkdownBlock] {
+        raw
+            .components(separatedBy: .newlines)
+            .map { line in
+                let trimmed = line.trimmingCharacters(in: .whitespaces)
+                guard !trimmed.isEmpty else { return .blank }
+
+                let hashes = trimmed.prefix { $0 == "#" }
+                if (1...6).contains(hashes.count) {
+                    let remainder = trimmed.dropFirst(hashes.count)
+                    if remainder.first == " " {
+                        return .heading(level: hashes.count, text: String(remainder.dropFirst()))
+                    }
+                }
+
+                return .paragraph(line)
+            }
+    }
+}
+
 struct HistoryEvent: Identifiable {
     let id = UUID()
     let type: EventType
@@ -479,7 +612,10 @@ struct HistoryEvent: Identifiable {
 private func extractHistoryEvents(from history: [ChatMessage]) -> [HistoryEvent] {
     var events: [HistoryEvent] = []
     
-    for message in history {
+    let lastUserIndex = history.lastIndex(where: { $0.role == "user" }) ?? 0
+    let currentTurnMessages = history.dropFirst(lastUserIndex)
+    
+    for message in currentTurnMessages {
         if message.role == "assistant" {
             if let content = message.content {
                 let parsed = ParsedContent(content)

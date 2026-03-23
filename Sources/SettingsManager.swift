@@ -1,63 +1,101 @@
 import Foundation
 import Combine
 
-enum Provider: String, CaseIterable, Identifiable {
-    case openRouter = "OpenRouter"
-    case nim = "NVIDIA NIM"
-    case lmStudio = "LM Studio"
-    
-    var id: String { self.rawValue }
-    
-    var defaultBaseURL: String {
-        switch self {
-        case .openRouter: return "https://openrouter.ai/api/v1"
-        case .nim: return "https://integrate.api.nvidia.com/v1"
-        case .lmStudio: return "http://192.168.1.128:1234/v1" // Users will likely change this to their machine's local IP (e.g., http://192.168.x.x:1234/v1)
-        }
-    }
-    
-    var defaultModel: String {
-        switch self {
-        case .openRouter: return "nvidia/nemotron-3-super-120b-a12b:free"
-        case .nim: return "meta/llama3-70b-instruct"
-        case .lmStudio: return "local-model"
-        }
-    }
-}
-
-class SettingsManager: ObservableObject {
+final class SettingsManager: ObservableObject {
     @Published var provider: Provider {
         didSet {
-            UserDefaults.standard.set(provider.rawValue, forKey: "provider")
-            // Automatically update base URL and model if switching providers and they are not set manually
-            if baseURL.isEmpty || true {
-                baseURL = provider.defaultBaseURL
-            }
-            if model.isEmpty || true {
-                model = provider.defaultModel
-            }
+            defaults.set(provider.rawValue, forKey: Keys.provider)
+            baseURL = provider.defaultBaseURL
+            model = provider.defaultModel
         }
     }
-    
+
+    @Published var searchProvider: SearchProvider {
+        didSet { defaults.set(searchProvider.rawValue, forKey: Keys.searchProvider) }
+    }
+
     @Published var baseURL: String {
-        didSet { UserDefaults.standard.set(baseURL, forKey: "baseURL") }
+        didSet { defaults.set(baseURL, forKey: Keys.baseURL) }
     }
-    
-    @Published var apiKey: String {
-        didSet { UserDefaults.standard.set(apiKey, forKey: "apiKey") }
+
+    @Published var searchBaseURL: String {
+        didSet { defaults.set(searchBaseURL, forKey: Keys.searchBaseURL) }
     }
-    
+
+    @Published private(set) var apiKey: String
+    @Published private(set) var nimAPIKey: String
+
     @Published var model: String {
-        didSet { UserDefaults.standard.set(model, forKey: "model") }
+        didSet { defaults.set(model, forKey: Keys.model) }
     }
-    
+
+    private let defaults = UserDefaults.standard
+    private let serviceName = Bundle.main.bundleIdentifier ?? "com.watchllm.shared"
+
+    private enum Keys {
+        static let provider = "provider"
+        static let searchProvider = "searchProvider"
+        static let baseURL = "baseURL"
+        static let searchBaseURL = "searchBaseURL"
+        static let model = "model"
+        static let apiKey = "apiKey"
+        static let nimAPIKey = "nimAPIKey"
+    }
+
     init() {
-        let savedProviderRaw = UserDefaults.standard.string(forKey: "provider") ?? Provider.openRouter.rawValue
+        let savedProviderRaw = defaults.string(forKey: Keys.provider) ?? Provider.openRouter.rawValue
         let initialProvider = Provider(rawValue: savedProviderRaw) ?? .openRouter
-        self.provider = initialProvider
-        
-        self.baseURL = UserDefaults.standard.string(forKey: "baseURL") ?? initialProvider.defaultBaseURL
-        self.apiKey = UserDefaults.standard.string(forKey: "apiKey") ?? ""
-        self.model = UserDefaults.standard.string(forKey: "model") ?? initialProvider.defaultModel
+        provider = initialProvider
+
+        let savedSearchProviderRaw = defaults.string(forKey: Keys.searchProvider) ?? SearchProvider.duckDuckGo.rawValue
+        searchProvider = SearchProvider(rawValue: savedSearchProviderRaw) ?? .duckDuckGo
+
+        baseURL = defaults.string(forKey: Keys.baseURL) ?? initialProvider.defaultBaseURL
+        searchBaseURL = defaults.string(forKey: Keys.searchBaseURL) ?? ""
+        model = defaults.string(forKey: Keys.model) ?? initialProvider.defaultModel
+        apiKey = KeychainStore.read(service: serviceName, account: Keys.apiKey)
+        nimAPIKey = KeychainStore.read(service: serviceName, account: Keys.nimAPIKey)
+    }
+
+    var hasAPIKey: Bool { !apiKey.isEmpty }
+    var hasNIMAPIKey: Bool { !nimAPIKey.isEmpty }
+
+    var activeAPIKey: String {
+        switch provider {
+        case .lmStudio:
+            return ""
+        case .nim:
+            return nimAPIKey
+        case .openRouter:
+            return apiKey
+        }
+    }
+
+    func updateAPIKey(_ value: String) {
+        apiKey = value
+        persistSecret(value, account: Keys.apiKey)
+    }
+
+    func updateNIMAPIKey(_ value: String) {
+        nimAPIKey = value
+        persistSecret(value, account: Keys.nimAPIKey)
+    }
+
+    func applySyncedSettings(_ payload: SyncedSettingsPayload) {
+        provider = payload.provider
+        baseURL = payload.baseURL
+        model = payload.model
+        searchProvider = payload.searchProvider
+        searchBaseURL = payload.searchBaseURL
+        updateAPIKey(payload.apiKey)
+        updateNIMAPIKey(payload.nimAPIKey)
+    }
+
+    private func persistSecret(_ value: String, account: String) {
+        if value.isEmpty {
+            KeychainStore.delete(service: serviceName, account: account)
+        } else {
+            KeychainStore.save(service: serviceName, account: account, value: value)
+        }
     }
 }

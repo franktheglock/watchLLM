@@ -24,9 +24,9 @@
 	<string>Used to convert your speech to text for chatting.</string>
 	<key>WKApplication</key>
 	<true/>
+	<key>WKCompanionAppBundleIdentifier</key>
+	<string>com.watchllm.WatchLLMPhone</string>
 	<key>WKSupportsRunningWithoutiOSApp</key>
-	<true/>
-	<key>WKWatchOnly</key>
 	<true/>
 </dict>
 </plist>
