@@ -9,11 +9,13 @@
 /* Begin PBXBuildFile section */
 		03E826C3AFE11EECA108B813 /* SettingsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AD172938C4CE0400DD52693 /* SettingsManager.swift */; };
 		08A6727B29418FD313A1D998 /* WatchLLM.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = DB1B60ED1007F16404517946 /* WatchLLM.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		1F0A1133D09E73657841CD16 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4EEAFADC8B23AB316F7951A0 /* Assets.xcassets */; };
 		337BB7A55A4468ED44978A37 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D4ADFA31B2E192CD1D06C89 /* KeychainStore.swift */; };
 		4C7F7DBA0ADB07F9FF0482F9 /* WatchLLMPhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98700AA38CC156057FE5CFD9 /* WatchLLMPhoneApp.swift */; };
 		56618E9B4EB79EAD217D32CB /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C51A0B64744944F706793D2 /* Models.swift */; };
 		7352DFD90DAB5D38FFEA8412 /* ConfigurationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C6944E8D4A44C0E1A74820 /* ConfigurationModels.swift */; };
 		7813302CB3D8AA69CE670290 /* WatchSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4690AD1DB4DD83CC9F3CDE75 /* WatchSyncManager.swift */; };
+		7C94C3B4AB18BB862BB3561C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ACF228C6BB1C43A6CD4FC6C6 /* Assets.xcassets */; };
 		8151164091BA152F80E7FB8D /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D4ADFA31B2E192CD1D06C89 /* KeychainStore.swift */; };
 		9BC1E398009CCEE172E1E095 /* PhoneSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010105D0F6FCE95798806FED /* PhoneSettingsView.swift */; };
 		A0BC19472AF35FB669D4A9C0 /* ToolManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3C83D67709BD87A56747BE2 /* ToolManager.swift */; };
@@ -57,6 +59,7 @@
 		3DEC2E75EF3194713406DD32 /* LLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMClient.swift; sourceTree = "<group>"; };
 		4690AD1DB4DD83CC9F3CDE75 /* WatchSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncManager.swift; sourceTree = "<group>"; };
 		4EA1D75818968BE02C85F8B0 /* PhoneSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSyncManager.swift; sourceTree = "<group>"; };
+		4EEAFADC8B23AB316F7951A0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		52FF6240474833B984683CC3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5AD172938C4CE0400DD52693 /* SettingsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsManager.swift; sourceTree = "<group>"; };
 		6AD11FAA4E770EE0AF4BC228 /* PhoneSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSettingsStore.swift; sourceTree = "<group>"; };
@@ -65,6 +68,7 @@
 		98700AA38CC156057FE5CFD9 /* WatchLLMPhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLLMPhoneApp.swift; sourceTree = "<group>"; };
 		9D4ADFA31B2E192CD1D06C89 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		A4478DA8993BA6DA60450252 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		ACF228C6BB1C43A6CD4FC6C6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AF311FB4367A565CAEE26273 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		C3C83D67709BD87A56747BE2 /* ToolManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolManager.swift; sourceTree = "<group>"; };
 		C6C6944E8D4A44C0E1A74820 /* ConfigurationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationModels.swift; sourceTree = "<group>"; };
@@ -86,6 +90,7 @@
 		34561A312308412188CCC00C /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				ACF228C6BB1C43A6CD4FC6C6 /* Assets.xcassets */,
 				F841D7FE90BC4D638A60644B /* ChatApp.swift */,
 				A4478DA8993BA6DA60450252 /* ChatView.swift */,
 				C6C6944E8D4A44C0E1A74820 /* ConfigurationModels.swift */,
@@ -114,6 +119,7 @@
 		9199AD04E6EE5B5772BDE4C7 /* PhoneSources */ = {
 			isa = PBXGroup;
 			children = (
+				4EEAFADC8B23AB316F7951A0 /* Assets.xcassets */,
 				7B5402B8AE2A2D4A1EEBA65E /* Info.plist */,
 				6AD11FAA4E770EE0AF4BC228 /* PhoneSettingsStore.swift */,
 				010105D0F6FCE95798806FED /* PhoneSettingsView.swift */,
@@ -131,6 +137,7 @@
 			buildConfigurationList = 3459F02147DF7454977E5890 /* Build configuration list for PBXNativeTarget "WatchLLM" */;
 			buildPhases = (
 				E68619A75060F298937F6A4D /* Sources */,
+				A9C08E1E4A30CCCA88E43C4A /* Resources */,
 			);
 			buildRules = (
 			);
@@ -148,6 +155,7 @@
 			buildConfigurationList = 732BBFB07635CDB689EC30AE /* Build configuration list for PBXNativeTarget "WatchLLMPhone" */;
 			buildPhases = (
 				58C0FE90BCD5521EA6BF4CB9 /* Sources */,
+				CDC2258C17B9F51D3532854F /* Resources */,
 				AD1E7308A71CF99C61B7DBFD /* Embed Watch Content */,
 			);
 			buildRules = (
@@ -190,6 +198,25 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A9C08E1E4A30CCCA88E43C4A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C94C3B4AB18BB862BB3561C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CDC2258C17B9F51D3532854F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F0A1133D09E73657841CD16 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		58C0FE90BCD5521EA6BF4CB9 /* Sources */ = {
